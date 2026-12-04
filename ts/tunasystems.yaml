@@ -1,0 +1,6 @@
+name: Tuna Systems OS
+description: The Tuna Systems Operating System
+version: 0.0.1
+files:
+  - programs/tunasystems.lua
+  - startup/tunasystems.lua
