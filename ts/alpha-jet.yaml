@@ -1,0 +1,22 @@
+name: Alpha Jet Firmware
+description: Firmware for the Alpha Jet
+version: 1.0.0
+files:
+  - file: programs/alpha-jet/flight-controller.lua
+    as: flight-controller.lua
+  - file: programs/alpha-jet/audio/bank-angle.dfpwm
+    as: audio/bank-angle.dfpwm
+  - file: programs/alpha-jet/audio/bank-left.dfpwm
+    as: audio/bank-left.dfpwm
+  - file: programs/alpha-jet/audio/bank-right.dfpwm
+    as: audio/bank-right.dfpwm
+  - file: programs/alpha-jet/audio/engine-failure.dfpwm
+    as: audio/engine-failure.dfpwm
+  - file: programs/alpha-jet/audio/fuel-low.dfpwm
+    as: audio/fuel-low.dfpwm
+  - file: programs/alpha-jet/audio/land-now.dfpwm
+    as: audio/land-now.dfpwm
+  - file: programs/alpha-jet/audio/pull-up.dfpwm
+    as: audio/pull-up.dfpwm
+  - file: programs/alpha-jet/audio/stall.dfpwm
+    as: audio/stall.dfpwm
