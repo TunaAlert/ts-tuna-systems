@@ -41,15 +41,15 @@ local warning_data = {
 }
 
 local front_display = {
-    [1] = "",
-    [2] = "",
-    [3] = "",
-    [4] = "",
+    [1] = {text = "       ", fg="0000000", bg="fffffff"},
+    [2] = {text = "       ", fg="0000000", bg="fffffff"},
+    [3] = {text = "       ", fg="0000000", bg="fffffff"},
+    [4] = {text = "       ", fg="0000000", bg="fffffff"},
     ["warnings"] = {
         {
             id = "altitude",
             active = false,
-            text = "  alt"
+            text = "  alt"{text = "       "}
         },
         {
             id = "bank_angle",
@@ -216,14 +216,17 @@ local function move_items()
     monitor.write("A:")
     if ammo > 64 then
         monitor.setTextColor(colors.lime)
+        front_display[1].fg = "0055555"
     elseif ammo > 8 then
         monitor.setTextColor(colors.yellow)
+        front_display[1].fg = "0044444"
     else
         monitor.setTextColor(colors.red)
+        front_display[1].fg = "00eeeee"
     end
     monitor.write(("%5d"):format(ammo))
 
-    front_display[1] = ("A:%5d"):format(ammo)
+    front_display[1].text = ("A:%5d"):format(ammo)
 
     monitor.setCursorPos(1, 2)
     monitor.clearLine()
@@ -231,15 +234,18 @@ local function move_items()
     monitor.write("F:")
     if fuel > 64 then
         monitor.setTextColor(colors.lime)
+        front_display[2].fg = "0055555"
     elseif fuel > 8 then
         monitor.setTextColor(colors.yellow)
+        front_display[2].fg = "0044444"
     else
         monitor.setTextColor(colors.red)
+        front_display[2].fg = "00eeeee"
     end
     local minutes = math.floor(fuel*80/6/60)
     monitor.write(("%4dm"):format(minutes))
 
-    front_display[2] = ("F:%4dm"):format(minutes)
+    front_display[2].text = ("F:%4dm"):format(minutes)
 
     sleep(1)
 end
@@ -304,21 +310,25 @@ local function warning_system()
     monitors[1].write("V:")
     if velocity > 1.2 * stall_threshold then
         monitors[1].setTextColor(colors.lime)
+        front_display[3].fg = "0055555"
     elseif velocity > stall_threshold then
         monitors[1].setTextColor(colors.yellow)
+        front_display[3].fg = "0044444"
     else
         monitors[1].setTextColor(colors.red)
+        front_display[3].fg = "00eeeee"
     end
     monitors[1].write(("% 2.2f"):format(velocity))
 
-    front_display[3] = ("V:% 2.2f"):format(velocity)
+    front_display[3].text = ("V:% 2.2f"):format(velocity)
 
     monitors[1].setCursorPos(1, 4)
     monitors[1].clearLine()
     monitors[1].setTextColor(colors.blue)
     monitors[1].blit(("%3d %3d"):format(math.abs(pitch), math.abs(roll)), "eeefbbb", "fffffff")
 
-    front_display[4] = ("%3d %3d"):format(math.abs(pitch), math.abs(roll))
+    front_display[4].text = ("%3d %3d"):format(math.abs(pitch), math.abs(roll))
+    front_display[4].fg = "eeefbbb"
 
     sleep(0.1)
 end
@@ -371,7 +381,7 @@ local function fron_display_cycle()
         cycle_warning = true
     end
 
-    monitors[3].write(line)
+    monitors[3].blit(line.text:sub(1, 7), line.fg, line.bg)
 end
 
 local function main_loop()
