@@ -451,7 +451,7 @@ local function main_loop()
     local min_speed = 0
 
     if velocity_sensor.getVelocity() > 10 then
-        min_speed = math.max(math.min(max_speed, 16), 0)
+        min_speed = math.max(math.min(max_speed, 50), 0)
     end
     
     speed = math.max(math.min(target_speed, 256, max_speed), min_speed)
