@@ -222,6 +222,8 @@ local function move_items()
     end
     monitor.write(("%5d"):format(ammo))
 
+    front_display[1] = ("A:%5d"):format(ammo)
+
     monitor.setCursorPos(1, 2)
     monitor.clearLine()
     monitor.setTextColor(colors.white)
@@ -235,6 +237,8 @@ local function move_items()
     end
     local minutes = math.floor(fuel*80/6/60)
     monitor.write(("%4dm"):format(minutes))
+
+    front_display[1] = ("F:%4dm"):format(minutes)
 
     sleep(1)
 end
@@ -306,10 +310,14 @@ local function warning_system()
     end
     monitors[1].write(("% 2.2f"):format(velocity))
 
+    front_display[1] = ("V:% 2.2f"):format(velocity)
+
     monitors[1].setCursorPos(1, 4)
     monitors[1].clearLine()
     monitors[1].setTextColor(colors.blue)
     monitors[1].blit(("%3d %3d"):format(math.abs(pitch), math.abs(roll)), "eeefbbb", "fffffff")
+
+    front_display[1] = ("%3d %3d"):format(math.abs(pitch), math.abs(roll))
 
     sleep(0.1)
 end
