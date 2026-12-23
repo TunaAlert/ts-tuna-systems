@@ -455,7 +455,7 @@ local function main_loop()
     end
     
     speed = math.max(math.min(target_speed, 256, max_speed), min_speed)
-    front_display[5].text = ("% 3d:% 3d"):format(speed, target_speed)
+    front_display[5].text = ("%3d:%3d"):format(speed, target_speed)
     apply_speed(max_speed)
 end
 
