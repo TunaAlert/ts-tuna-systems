@@ -45,7 +45,7 @@ local front_display = {
     [2] = {text = "       ", fg="0000000", bg="fffffff"},
     [3] = {text = "       ", fg="0000000", bg="fffffff"},
     [4] = {text = "       ", fg="0000000", bg="fffffff"},
-    [4] = {text = "       ", fg="0000000", bg="fffffff"},
+    [5] = {text = "       ", fg="0000000", bg="fffffff"},
     ["warnings"] = {
         {
             id = "altitude",
