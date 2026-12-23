@@ -49,22 +49,22 @@ local front_display = {
         {
             id = "altitude",
             active = false,
-            text = "  alt"
+            text = "  alt  "
         },
         {
             id = "bank_angle",
             active = false,
-            text = " bank"
+            text = " bank  "
         },
         {
             id = "engine_failure",
             active = false,
-            text = "engine"
+            text = "engine "
         },
         {
             id = "fuel_low",
             active = false,
-            text = " fuel"
+            text = " fuel  "
         }
     }
 }
@@ -387,7 +387,7 @@ local function fron_display_cycle()
             cycle_warning = false
         end
         if warnings[last_warning].active then
-            line = warnings[last_warning].text
+            line = {text = warnings[last_warning].text, fg = "eeeeeee", bg = "fffffff"}
             monitors[3].setTextColor(colors.red)
         else
             cycle_warning = true
