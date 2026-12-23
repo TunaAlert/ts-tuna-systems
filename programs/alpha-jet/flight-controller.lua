@@ -11,7 +11,8 @@ local engines = {peripheral.find("simulated:portable_engine")}
 local cannons = {peripheral.find("aeronautics:mounted_potato_cannon")}
 local containers = {peripheral.find("quark:variant_chest")}
 
-local monitors = {peripheral.wrap("left"), peripheral.wrap("right")}
+local monitors = {peripheral.wrap("left"), peripheral.wrap("right"), peripheral.find("monitor", function(name, mon) name:match("monitor") end)}
+local typewriter = peripheral.find("linked_typewriter")
 
 local dfpwm = require("cc.audio.dfpwm")
 local audio_queue = {}
@@ -38,6 +39,38 @@ local warning_data = {
     last_altitude = altitude_sensor.getHeight(),
     last_fuel = 0
 }
+
+local front_display = {
+    [1] = "",
+    [2] = "",
+    [3] = "",
+    [4] = "",
+    ["warnings"] = {
+        {
+            id = "altitude",
+            active = false,
+            text = "  alt"
+        },
+        {
+            id = "bank_angle",
+            active = false,
+            text = " bank"
+        },
+        {
+            id = "engine_failure",
+            active = false,
+            text = "engine"
+        },
+        {
+            id = "fuel_low",
+            active = false,
+            text = " fuel"
+        }
+    }
+}
+local selected_display_line = 1
+local last_warning = 1
+local cycle_warning = true
 
 for i = 1, 14 do
     bottom_factors[i+1] = (15-i) / 16
@@ -281,6 +314,47 @@ local function warning_system()
     sleep(0.1)
 end
 
+local function fron_display_cycle()
+    sleep(0.1)
+
+    local key_codes = typewriter.getPressedKeyCodes()
+
+    for i, key in ipairs(key_codes) do
+        if key == keys.r then
+            selected_display_line = (selected_display_line + #front_display - 2) % #front_display + 1
+        elseif key == keys.f then
+            selected_display_line = (selected_display_line) % #front_display + 1
+        end
+    end
+
+    monitors[3].clear()
+    monitors[3].setCursorPos(1, 1)
+    monitors[3].setTextColor(colors.white)
+
+    local line = front_display[selected_display_line]
+    if os.epoch("local") % 1000 < 500 then
+        local warnings = front_display["warnings"]
+        if cycle_warning then
+            local i = last_warning
+            repeat
+                i = (i % #warnings) + 1
+            until i == last_warning or warnings[i].active
+            last_warning = i
+            cycle_warning = false
+        end
+        if warnings[last_warning].active then
+            line = warnings[last_warning].text
+            monitors[3].setTextColor(colors.red)
+        else
+            cycle_warning = true
+        end
+    else
+        cycle_warning = true
+    end
+
+    monitors[3].write(line)
+end
+
 local function main_loop()
     sleep(0.1)
 
@@ -402,6 +476,9 @@ parallel.waitForAny(
     end,
     function ()
         safe_loop(move_items)
+    end,
+    function ()
+        safe_loop(fron_display_cycle)
     end
 )
 
