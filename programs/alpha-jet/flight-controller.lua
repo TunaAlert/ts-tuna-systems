@@ -20,7 +20,7 @@ local rpm = math.abs(speedometer.getSpeed())
 local stress_capacity = stressometer.getStressCapacity()
 local sails = 20
 local stall_speed = 15
-local bank_limit = 50
+local bank_limit = 45
 
 local target_speed = 0
 local speed = 0
@@ -137,19 +137,27 @@ local function find_item(item, count)
 end
 
 local function move_items()
-
     local _, ammo = find_item("minecraft:potato")
     local _, fuel = find_item("minecraft:charcoal")
 
-    if fuel > 0 and target_speed > 0 then
-        for i, engine in pairs(engines) do
-            if #engine.list() == 0 then
-                local slots = find_item("minecraft:charcoal", 1)
-                if #slots > 0 then
-                    engine.pullItems(slots[1].container, slots[1].slot, 1)
-                else
-                    queue_audio("land-now")
+    if target_speed > 0 then
+        if fuel > 0 then
+            for i, engine in pairs(engines) do
+                if #engine.list() == 0 then
+                    local slots = find_item("minecraft:charcoal", 1)
+                    if #slots > 0 then
+                        engine.pullItems(slots[1].container, slots[1].slot, 1)
+                    else
+                        queue_audio("land-now")
+                    end
                 end
+            end
+        end
+    else
+        for i, engine in pairs(engines) do
+            local container = 1
+            while #engine.list() > 0 and container <= #containers do
+                engine.pushItems(peripheral.getName(containers[container]), 1)
             end
         end
     end
@@ -318,8 +326,14 @@ local function main_loop()
         print()
         speaker.playNote("pling")
     end
+
+    local min_speed = 0
+
+    if velocity_sensor.getVelocity() > 10 then
+        min_speed = math.max(math.min(max_speed, 16), 0)
+    end
     
-    speed = math.max(math.min(target_speed, 256, max_speed), 0)
+    speed = math.max(math.min(target_speed, 256, max_speed), min_speed)
     apply_speed(max_speed)
 end
 

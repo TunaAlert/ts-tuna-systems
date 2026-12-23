@@ -4,6 +4,8 @@ version: 1.0.0
 files:
   - file: programs/alpha-jet/flight-controller.lua
     as: flight-controller.lua
+  - file: programs/alpha-jet/startup.lua
+    as: startup.lua
   - file: programs/alpha-jet/audio/bank-angle.dfpwm
     as: audio/bank-angle.dfpwm
   - file: programs/alpha-jet/audio/bank-left.dfpwm
