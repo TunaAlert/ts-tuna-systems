@@ -11,7 +11,7 @@ local engines = {peripheral.find("simulated:portable_engine")}
 local cannons = {peripheral.find("aeronautics:mounted_potato_cannon")}
 local containers = {peripheral.find("quark:variant_chest")}
 
-local monitors = {peripheral.wrap("left"), peripheral.wrap("right"), peripheral.find("monitor", function(name, mon) name:match("monitor") end)}
+local monitors = {peripheral.wrap("left"), peripheral.wrap("right"), peripheral.find("monitor", function(name, mon) return name:match("monitor") end)}
 local typewriter = peripheral.find("linked_typewriter")
 
 local dfpwm = require("cc.audio.dfpwm")
