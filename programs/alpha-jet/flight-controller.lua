@@ -71,6 +71,7 @@ local front_display = {
 local selected_display_line = 1
 local last_warning = 1
 local cycle_warning = true
+local block_front_display_cycle = false
 
 for i = 1, 14 do
     bottom_factors[i+1] = (15-i) / 16
@@ -327,13 +328,22 @@ local function fron_display_cycle()
 
     local key_codes = typewriter.getPressedKeyCodes()
 
+    local release_block = true
+
     for i, key in ipairs(key_codes) do
         if key == keys.r then
-            selected_display_line = (selected_display_line + #front_display - 2) % #front_display + 1
+            release_block = false
+            if not block_front_display_cycle then
+                selected_display_line = (selected_display_line + #front_display - 2) % #front_display + 1 
+            end
         elseif key == keys.f then
-            selected_display_line = (selected_display_line) % #front_display + 1
+            if not block_front_display_cycle then
+                selected_display_line = (selected_display_line) % #front_display + 1
+            end
         end
     end
+
+    block_front_display_cycle = not release_block
 
     monitors[3].clear()
     monitors[3].setCursorPos(1, 1)
