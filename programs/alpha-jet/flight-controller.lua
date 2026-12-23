@@ -250,6 +250,14 @@ local function move_items()
     sleep(1)
 end
 
+local function set_warning(id, active)
+    for _, warning in ipairs(front_display["warnings"]) do
+        if warning.id == id then
+            warning.active = active
+        end
+    end
+end
+
 local function warning_system()
     local pitch, roll = table.unpack(gimbal.getAngles())
     local altitude = altitude_sensor.getHeight()
@@ -270,7 +278,14 @@ local function warning_system()
         end
     end
 
+    local bank_warning = math.abs(roll) > bank_limit
+    set_warning("bank_angle", bank_warning)
+
     local _, fuel_count = find_item("minecraft:charcoal")
+    local fuel_warning = fuel_count < 64
+    set_warning("fuel_low", fuel_warning)
+
+    set_warning("altitude", close_to_ground and pitch > 10)
 
     if close_to_ground then
         if roll > 10 then
@@ -282,7 +297,7 @@ local function warning_system()
             queue_audio("pull-up")
         end
     end
-    if math.abs(roll) > bank_limit then
+    if bank_warning then
         queue_audio("bank-angle")
     end
     if velocity < stall_threshold and not grounded then
@@ -296,7 +311,7 @@ local function warning_system()
         end
         queue_audio("pull-up")
     end
-    if fuel_count < 64 and fuel_count < warning_data.last_fuel then
+    if fuel_warning and fuel_count < warning_data.last_fuel then
         queue_audio("fuel-low")
     end
 
@@ -390,8 +405,10 @@ local function main_loop()
     if stressometer.getStressCapacity() < stress_capacity and not grounded then
         queue_audio("engine-failure")
         queue_audio("land-now")
+        set_warning("engine_failure", true)
     else
         stress_capacity = stressometer.getStressCapacity()
+        set_warning("engine_failure", false)
     end
         
     local stress = stressometer.getStress()
