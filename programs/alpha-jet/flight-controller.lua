@@ -337,6 +337,7 @@ local function fron_display_cycle()
                 selected_display_line = (selected_display_line + #front_display - 2) % #front_display + 1 
             end
         elseif key == keys.f then
+            release_block = false
             if not block_front_display_cycle then
                 selected_display_line = (selected_display_line) % #front_display + 1
             end
