@@ -45,6 +45,7 @@ local front_display = {
     [2] = {text = "       ", fg="0000000", bg="fffffff"},
     [3] = {text = "       ", fg="0000000", bg="fffffff"},
     [4] = {text = "       ", fg="0000000", bg="fffffff"},
+    [4] = {text = "       ", fg="0000000", bg="fffffff"},
     ["warnings"] = {
         {
             id = "altitude",
@@ -454,6 +455,7 @@ local function main_loop()
     end
     
     speed = math.max(math.min(target_speed, 256, max_speed), min_speed)
+    front_display[5].text = ("% 3d:% 3d"):format(speed, target_speed)
     apply_speed(max_speed)
 end
 
