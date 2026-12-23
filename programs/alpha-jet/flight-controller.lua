@@ -49,7 +49,7 @@ local front_display = {
         {
             id = "altitude",
             active = false,
-            text = "  alt"{text = "       "}
+            text = "  alt"
         },
         {
             id = "bank_angle",
