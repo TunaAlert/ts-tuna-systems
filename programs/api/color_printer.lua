@@ -174,7 +174,7 @@ local function print_document(document, status_callback)
     end
 
     if #fail_reasons > 0 then
-        status_callback("failed", fail_reasons:unpack())
+        status_callback("failed", table.unpack(fail_reasons))
         return
     end
 
@@ -223,7 +223,7 @@ local function print_document(document, status_callback)
     end
 
     if #fail_reasons > 0 then
-        status_callback("failed", fail_reasons:unpack())
+        status_callback("failed", table.unpack(fail_reasons))
         return
     end
 
