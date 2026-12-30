@@ -102,9 +102,14 @@ end
 --- Prints a page
 ---@param index integer -- The page number.
 ---@param page ddoc.Page -- The page to be printed.
+---@param title? string -- The title of the page
 ---@param status_callback PrinterCallback -- Called on status updates. See [PrinterCallback](lua://PrinterCallback).
-local function print_page(index, page, status_callback)
+local function print_page(index, page, title, status_callback)
     status_callback("page", index)
+
+    if title == nil then
+        title = tostring(index)
+    end
 
     if #page.parts == 0 then
         local dye_slot = find_item(ink[colors.black])
@@ -115,6 +120,7 @@ local function print_page(index, page, status_callback)
         sleep(sleep_time)
         relay.setOutput(relay_dropper_face, false)
         printer.newPage()
+        printer.setPageTitle(title)
         printer.endPage()
         sleep(sleep_time)
     else
@@ -129,6 +135,7 @@ local function print_page(index, page, status_callback)
             sleep(sleep_time)
             relay.setOutput(relay_dropper_face, false)
             printer.newPage()
+            printer.setPageTitle(title)
             for _, span in ipairs(part.spans) do
                 printer.setCursorPos(span.column, span.row)
                 printer.write(span.text)
@@ -235,8 +242,14 @@ local function print_document(document, status_callback)
 
     status_callback("started")
 
+    local title = nil
+    if document.what == "chapter" or document.what == "document" then
+        ---@cast document ddoc.TitleWrapper
+        title = document.title
+    end
+
     for i, page in ipairs(pages) do
-        print_page(i, page, status_callback)
+        print_page(i, page, title, status_callback)
         local stack_item = "computercraft:printed_page"
         if i ~= 1 then
             stack_item = "computercraft:printed_pages"
