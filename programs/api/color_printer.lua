@@ -187,6 +187,8 @@ local function print_document(document, status_callback)
 
     inventory_name = peripheral.getName(inventory)
 
+    ---@cast inventory_name string
+
     ---@type ddoc.Page[]
     local pages = ddoctools.as_pages(document, 25, 21)
     local needed_resources = {}
@@ -205,7 +207,11 @@ local function print_document(document, status_callback)
     for _, page in ipairs(pages) do
         for _, part in ipairs(page.parts) do
             local dye = ink[part.color]
-            dyes[dye] = dyes[dye] + 1
+            if dyes[dye] then
+                dyes[dye] = dyes[dye] + 1
+            else
+                dyes[dye] = 1
+            end
         end
     end
     for dye, count in pairs(dyes) do
