@@ -254,6 +254,10 @@ local function print_document(document, status_callback)
         if i ~= 1 then
             stack_item = "computercraft:printed_pages"
             local page_slot = find_item("computercraft:printed_page")
+            while page_slot == 0 do
+                sleep(0.05)
+                page_slot = find_item("computercraft:printed_page")
+            end
             crafter.pullItems(inventory_name, page_slot, 1)
             relay.setOutput(relay_crafter_face, true)
             sleep(sleep_time)
@@ -261,6 +265,10 @@ local function print_document(document, status_callback)
         end
         if i ~= #pages then
             local stack_slot = find_item(stack_item)
+            while stack_slot == 0 do
+                sleep(0.05)
+                stack_slot = find_item(stack_item)
+            end
             local string_slot = find_item("minecraft:string")
             crafter.pullItems(inventory_name, stack_slot, 1)
             crafter.pullItems(inventory_name, string_slot, 1)
