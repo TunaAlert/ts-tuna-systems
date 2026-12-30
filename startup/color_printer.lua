@@ -1,0 +1,1 @@
+shell.run("/programs/color_printer.lua")

@@ -1,0 +1,10 @@
+name: Color Printer Firmware
+description: Firmware for the TS Color Printer
+version: 0.1.0
+files:
+  - programs/color_printer.lua
+  - programs/api/color_printer.lua
+  - startup/color_printer.lua
+dependencies:
+  - program: ddoc
+    version: 0.1.0
