@@ -260,7 +260,7 @@ local function queue_document(document, status_callback)
     while busy do
         local status = {pcall(print_document, _doc, _cb)}
         if not status[1] then
-            status_callback("failed", status:unpack(2), "Check for stuck items.")
+            status_callback("failed", table.unpack(status, 2), "Check for stuck items.")
             return
         end
 
