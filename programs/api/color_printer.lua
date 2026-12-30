@@ -6,6 +6,9 @@ local busy = false
 --- The documents to be printed once the current one is done.
 local queue = {}
 
+--- Slots the items must not be moved from
+local locked_slots = {}
+
 -- The time to wait for hopper ticks
 local sleep_time = 0.4
 local relay_dropper_face = "front"
@@ -92,11 +95,31 @@ end
 local function find_item(item_name)
     local list = inventory.list()
     for slot, stack in pairs(list) do
-        if slot and stack.name == item_name then
+        if slot and not locked_slots[slot] and stack.name == item_name then
             return slot
         end
     end
     return 0
+end
+
+--- Returns the last free slot.
+---@return integer -- the last free slot,, or 0 if none are free.
+local function find_last_slot()
+    local size = inventory.size()
+    for i = size, 1, -1 do
+        if inventory.getItemDetail(i) == nil then
+            return i
+        end
+    end
+    return 0
+end
+
+local function unlock_empty_slots()
+    for slot, locked in pairs(locked_slots) do
+        if inventory.getItemDetail(slot) == nil then
+            locked_slots[slot] = nil
+        end
+    end
 end
 
 --- Prints a page
@@ -249,9 +272,11 @@ local function print_document(document, status_callback)
     end
 
     for i, page in ipairs(pages) do
+        unlock_empty_slots()
+        local stack_index = (i-1) % 16 + 1
         print_page(i, page, title, status_callback)
         local stack_item = "computercraft:printed_page"
-        if i ~= 1 then
+        if stack_index ~= 1 then
             stack_item = "computercraft:printed_pages"
             local page_slot = find_item("computercraft:printed_page")
             while page_slot == 0 do
@@ -263,7 +288,7 @@ local function print_document(document, status_callback)
             sleep(sleep_time)
             relay.setOutput(relay_crafter_face, false)
         end
-        if i ~= #pages then
+        if i ~= #pages and stack_index ~= 16 then
             local stack_slot = find_item(stack_item)
             while stack_slot == 0 do
                 sleep(0.05)
@@ -272,6 +297,15 @@ local function print_document(document, status_callback)
             local string_slot = find_item("minecraft:string")
             crafter.pullItems(inventory_name, stack_slot, 1)
             crafter.pullItems(inventory_name, string_slot, 1)
+        else
+            local last_slot = find_last_slot()
+            local stack_slot = find_item(stack_item)
+            while stack_slot == 0 do
+                sleep(0.05)
+                stack_slot = find_item(stack_item)
+            end
+            inventory.pushItems(inventory_name, stack_slot, last_slot)
+            locked_slots[last_slot] = true
         end
     end
 
