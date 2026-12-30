@@ -4,7 +4,8 @@ version: 0.1.0
 files:
   - programs/color_printer.lua
   - programs/api/color_printer.lua
-  - startup/color_printer.lua
+  - file: startup/color_printer.lua
+    as: startup.lua
 dependencies:
   - program: ddoc
     version: 0.1.0
