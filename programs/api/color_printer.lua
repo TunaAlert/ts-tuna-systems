@@ -106,23 +106,36 @@ end
 local function print_page(index, page, status_callback)
     status_callback("page", index)
 
-    for i, part in ipairs(page.parts) do
-        local dye = ink[part.color]
-        local dye_slot = find_item(dye)
+    if #page.parts == 0 then
+        local dye_slot = find_item(ink[colors.black])
         dropper.pullItems(inventory_name, dye_slot, 1)
         relay.setOutput(relay_dropper_face, true)
-        local page_item = i == 1 and "minecraft:paper" or "computercraft:printed_page"
-        local page_slot = find_item(page_item)
+        local page_slot = find_item("minecraft:paper")
         hopper.pullItems(inventory_name, page_slot, 1)
         sleep(sleep_time)
         relay.setOutput(relay_dropper_face, false)
         printer.newPage()
-        for _, span in ipairs(part.spans) do
-            printer.setCursorPos(span.column, span.row)
-            printer.write(span.text)
-        end
         printer.endPage()
         sleep(sleep_time)
+    else
+        for i, part in ipairs(page.parts) do
+            local dye = ink[part.color]
+            local dye_slot = find_item(dye)
+            dropper.pullItems(inventory_name, dye_slot, 1)
+            relay.setOutput(relay_dropper_face, true)
+            local page_item = i == 1 and "minecraft:paper" or "computercraft:printed_page"
+            local page_slot = find_item(page_item)
+            hopper.pullItems(inventory_name, page_slot, 1)
+            sleep(sleep_time)
+            relay.setOutput(relay_dropper_face, false)
+            printer.newPage()
+            for _, span in ipairs(part.spans) do
+                printer.setCursorPos(span.column, span.row)
+                printer.write(span.text)
+            end
+            printer.endPage()
+            sleep(sleep_time)
+        end
     end
 end
 
