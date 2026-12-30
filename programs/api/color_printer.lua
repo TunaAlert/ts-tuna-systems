@@ -175,7 +175,7 @@ local function print_document(document, status_callback)
     inventory_name = peripheral.getName(inventory)
 
     ---@type ddoc.Page[]
-    local pages = ddoctools.as_pages(document, printer.getPageSize())
+    local pages = ddoctools.as_pages(document, 25, 21)
     local needed_resources = {}
 
     needed_resources[#needed_resources+1] = {
