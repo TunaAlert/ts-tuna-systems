@@ -138,7 +138,7 @@ local function print_document(document, status_callback)
     printer = peripheral.find("printer")
     crafter = peripheral.find("minecraft:crafter")
     inventory = peripheral.find("inventory", function (name, wrapped)
-        return wrapped.getSize() >= 40
+        return wrapped.size() >= 40
     end)
 
     if hopper == nil then
