@@ -107,7 +107,7 @@ end
 local function find_last_slot()
     local size = inventory.size()
     for i = size, 1, -1 do
-        if inventory.getItemDetail(i) == nil then
+        if not inventory.getItemDetail(i) then
             return i
         end
     end
@@ -304,7 +304,7 @@ local function print_document(document, status_callback)
                 sleep(0.05)
                 stack_slot = find_item(stack_item)
             end
-            inventory.pushItems(inventory_name, stack_slot, last_slot)
+            inventory.pushItems(inventory_name, stack_slot, 1, last_slot)
             locked_slots[last_slot] = true
         end
     end
