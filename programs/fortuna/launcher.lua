@@ -27,6 +27,8 @@ local function display_logo()
     end
     h = #logo+1
     logo_window = window.create(term.native(), math.floor((term_width-w)/2), math.floor(term_height/2-h), w, h)
+    logo_window.setBackgroundColor(colors.black)
+    logo_window.setTextColor(colors.white)
     for i, line in ipairs(logo) do
         logo_window.setCursorPos(1, i)
         logo_window.write(line)
@@ -44,8 +46,8 @@ local function drawBuffer(old, frame)
     states[indecies[frame]] = "\x80"
     local buffer = table.concat(states, "")
     buffer_window.setCursorPos(1, 1)
-    buffer_window.setBackgroundColour(colors.black)
-    buffer_window.setTextColor(colors.white)
+    buffer_window.setBackgroundColour(colors.white)
+    buffer_window.setTextColor(colors.black)
     buffer_window.write(buffer)
 end
 
@@ -56,6 +58,7 @@ local function bufferLoop()
         drawBuffer(old_frame, frame)
         old_frame = frame
         frame = (frame % 8) + 1
+        sleep(0.5)
     end
 end
 
@@ -81,10 +84,10 @@ local function setup_or_update()
         display_logo()
         sleep(3)
     end
-
-    shell.run("/programs/fortuna/" .. os_type .. ".lua")
 end
 
+monitor.clear()
+term.redirect(log_window)
 parallel.waitForAny(bufferLoop, setup_or_update)
 
-term.redirect(log_window)
+shell.run("/programs/fortuna/" .. os_type .. ".lua")
