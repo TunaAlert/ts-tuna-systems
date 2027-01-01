@@ -1,0 +1,1 @@
+shell.run("/programs/fortuna/launcher.lua")
