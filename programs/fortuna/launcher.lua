@@ -11,7 +11,7 @@ local monitor = term.current()
 local term_width, term_height = monitor.getSize()
 local logo_window
 local buffer_window = window.create(monitor, math.floor((term_width-5)/2), math.floor(term_height/2+1), 5, 1)
-local log_window = window.create(monitor, 2, math.floor(term_height/2+3), term_width-4, math.min(5, math.floor(term_height/2 - 3)))
+local log_window = window.create(monitor, 5, math.floor(term_height/2+3), term_width-8, math.min(5, math.floor(term_height/2 - 3)))
 
 local function display_logo()
     local logo_file = io.open("/fortuna/logos/printable.txt")
