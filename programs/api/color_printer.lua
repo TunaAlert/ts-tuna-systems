@@ -102,6 +102,33 @@ local function find_item(item_name)
     return 0
 end
 
+local function is_dye(item)
+    return display_names[item] ~= nil
+end
+
+local function get_most_common_dye()
+    local list = inventory.list()
+    local dye_count = {}
+    for _, stack in pairs(list) do
+        if is_dye(stack.name) then
+            if dye_count[stack.name] then
+                dye_count[stack.name] = dye_count[stack.name] + stack.count
+            else
+                dye_count[stack.name] = stack.count
+            end
+        end
+    end
+    local common_name = "minecraft:black_dye"
+    local common_count = 0
+    for dye, count in pairs(dye_count) do
+        if count > common_count then
+            common_count = count
+            common_name = dye
+        end
+    end
+    return common_name
+end
+
 --- Returns the last free slot.
 ---@return integer -- the last free slot,, or 0 if none are free.
 local function find_last_slot()
@@ -122,6 +149,18 @@ local function unlock_empty_slots()
     end
 end
 
+local function get_dye(part_color)
+    local literal_color = colors[part_color]
+    if not literal_color then
+        if part_color == "background" then
+            literal_color = colors.white
+        else
+            literal_color = colors.black
+        end
+    end
+    return ink[literal_color]
+end
+
 --- Prints a page
 ---@param index integer -- The page number.
 ---@param page ddoc.Page -- The page to be printed.
@@ -135,7 +174,7 @@ local function print_page(index, page, title, status_callback)
     end
 
     if #page.parts == 0 then
-        local dye_slot = find_item(ink[colors.black])
+        local dye_slot = find_item(get_most_common_dye())
         dropper.pullItems(inventory_name, dye_slot, 1)
         relay.setOutput(relay_dropper_face, true)
         local page_slot = find_item("minecraft:paper")
@@ -148,7 +187,7 @@ local function print_page(index, page, title, status_callback)
         sleep(sleep_time)
     else
         for i, part in ipairs(page.parts) do
-            local dye = ink[part.color]
+            local dye = get_dye(part.color)
             local dye_slot = find_item(dye)
             dropper.pullItems(inventory_name, dye_slot, 1)
             relay.setOutput(relay_dropper_face, true)
@@ -236,7 +275,7 @@ local function print_document(document, status_callback)
     local dyes = {}
     for _, page in ipairs(pages) do
         for _, part in ipairs(page.parts) do
-            local dye = ink[part.color]
+            local dye = get_dye(part.color)
             if dyes[dye] then
                 dyes[dye] = dyes[dye] + 1
             else
