@@ -4,6 +4,7 @@ version: 0.1.0
 files:
   - programs/fortuna/launcher.lua
   - startup/zzz_fortuna.lua
+  - fortuna/logos/printable.txt
 dependencies:
   - program: ts
     version: 1.2.1
