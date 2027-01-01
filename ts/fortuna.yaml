@@ -5,5 +5,5 @@ files:
   - programs/fortuna/launcher.lua
   - startup/zzz_fortuna.lua
 dependencies:
-  - program: TS
+  - program: ts
     version: 1.2.1
