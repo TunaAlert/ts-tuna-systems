@@ -14,7 +14,7 @@ local buffer_window = window.create(monitor, math.floor((term_width-5)/2), math.
 local log_window = window.create(monitor, 5, math.floor(term_height/2+3), term_width-8, math.min(5, math.floor(term_height/2 - 3)))
 
 local function display_logo()
-    local logo_file = io.open("/fortuna/logos/printable.bin", "rb")
+    local logo_file = io.open("/fortuna/logos/printable.bin", "r")
     if not logo_file then
         return
     end
@@ -25,6 +25,7 @@ local function display_logo()
         logo[#logo+1] = line
         w = math.max(w, #line)
     end
+    logo_file:close()
     h = #logo+1
     logo_window = window.create(term.native(), math.floor((term_width-w)/2), math.floor(term_height/2-h), w, h)
     logo_window.setBackgroundColor(colors.black)
