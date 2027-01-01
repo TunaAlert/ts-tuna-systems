@@ -90,4 +90,4 @@ monitor.clear()
 term.redirect(log_window)
 parallel.waitForAny(bufferLoop, setup_or_update)
 
-shell.run("/programs/fortuna/" .. os_type .. ".lua")
+shell.run("/programs/fortuna/" .. os_name .. ".lua")
