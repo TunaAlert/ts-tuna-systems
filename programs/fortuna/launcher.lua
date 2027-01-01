@@ -21,8 +21,8 @@ local function display_logo()
     local logo = {}
     local w = 0
     local h = 0
-    for i, line in logo_file:lines("l") do
-        logo[i] = line
+    for line in logo_file:lines("l") do
+        logo[#logo+1] = line
         w = math.max(w, #line)
     end
     h = #logo+1
