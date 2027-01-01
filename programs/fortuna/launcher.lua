@@ -14,7 +14,7 @@ local buffer_window = window.create(monitor, math.floor((term_width-5)/2), math.
 local log_window = window.create(monitor, 5, math.floor(term_height/2+3), term_width-8, math.min(5, math.floor(term_height/2 - 3)))
 
 local function display_logo()
-    local logo_file = io.open("/fortuna/logos/printable.txt")
+    local logo_file = io.open("/fortuna/logos/printable.txt", "rb")
     if not logo_file then
         return
     end
