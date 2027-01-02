@@ -269,7 +269,7 @@ local function print_document(document, status_callback)
     if #pages > 1 then
         needed_resources[#needed_resources+1] = {
             item_name = "minecraft:string",
-            count = #pages - 1
+            count = #pages - 1 - math.floor((#pages - 1) / 16)
         }
     end
     local dyes = {}
