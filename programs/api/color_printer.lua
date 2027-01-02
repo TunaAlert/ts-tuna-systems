@@ -1,4 +1,3 @@
-local ddoc = require("/programs/api/ddoc")
 local ddoctools = require("/programs/api/ddoctools")
 
 --- true when a document is being printed.
@@ -61,6 +60,8 @@ local display_names = {
     ["minecraft:paper"] = "paper",
     ["minecraft:string"] = "string"
 }
+
+local max_pages = 16
 
 --- Called on status updates.
 --- - "queued", *position*    -- The document was added to the queue at the given position.
@@ -269,7 +270,7 @@ local function print_document(document, status_callback)
     if #pages > 1 then
         needed_resources[#needed_resources+1] = {
             item_name = "minecraft:string",
-            count = #pages - 1 - math.floor((#pages - 1) / 16)
+            count = #pages - 1 - math.floor((#pages - 1) / max_pages)
         }
     end
     local dyes = {}
@@ -304,7 +305,7 @@ local function print_document(document, status_callback)
 
     status_callback("started")
 
-    local title = nil
+    local title = ""
     if document.what == "chapter" or document.what == "document" then
         ---@cast document ddoc.TitleWrapper
         title = document.title
@@ -313,7 +314,16 @@ local function print_document(document, status_callback)
     for i, page in ipairs(pages) do
         unlock_empty_slots()
         local stack_index = (i-1) % 16 + 1
-        print_page(i, page, title, status_callback)
+        local page_title = title
+        if #pages > max_pages then
+            local vol = ((i - 1) / max_pages) + 1
+            if document.what == "chapter" then
+                page_title = ("%s Vol. %d"):format(title, vol)
+            else
+                page_title = ("%s Vol. %d: %s"):format(title, vol, page.chaptertitle)
+            end
+        end
+        print_page(i, page, page_title, status_callback)
         local stack_item = "computercraft:printed_page"
         if stack_index ~= 1 then
             stack_item = "computercraft:printed_pages"
